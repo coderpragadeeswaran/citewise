@@ -1,0 +1,16 @@
+faiss-cpu
+rank_bm25
+sentence-transformers
+google-genai
+fastapi
+uvicorn
+python-dotenv
+pydantic
+python-multipart
+numpy
+pypdf
+pymupdf
+python-docx
+matplotlib
+pytest
+sse-starlette

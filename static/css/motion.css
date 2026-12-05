@@ -1,0 +1,76 @@
+/* motion.css — keyframes, entrance/reveal animations, view transitions. Only transform and opacity are animated
+   (plus SVG stroke offsets). Everything collapses to instant under prefers-reduced-motion. */
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { 0% { opacity: 0; transform: scale(.4); } 100% { opacity: 1; transform: none; } }
+@keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes pulse-ring { 0% { opacity: .55; transform: scale(1); } 100% { opacity: 0; transform: scale(2.6); } }
+@keyframes marker { from { opacity: .2; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
+@keyframes drift1 { from { transform: translate(0, 0) scale(1); } to { transform: translate(60px, 40px) scale(1.12); } }
+@keyframes drift2 { from { transform: translate(0, 0) scale(1.05); } to { transform: translate(-70px, 30px) scale(.94); } }
+@keyframes drift3 { from { transform: translate(0, 0) scale(.95); } to { transform: translate(40px, -50px) scale(1.1); } }
+@keyframes shrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes eq { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+@keyframes rec { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+
+/* answer reveal: sentences rise in with a ~40 ms stagger (delays are set inline), pills pop in after them */
+.reveal { animation: rise var(--dur-3) var(--ease-out) both; }
+.sent.reveal { animation-name: fade; }   /* inline text can only fade (transforms need a box) */
+.pills.pop .cite-pill, .pills.pop .weak-mark { animation: pop 280ms var(--ease-spring) both; animation-delay: inherit; }
+
+/* thinking checklist: spring check, soft pulsing dot */
+.step-mark .i-check { transition: opacity 180ms var(--ease-out), transform 380ms var(--ease-spring); }
+.step-dot { position: relative; }
+.step[data-state="active"] .step-dot::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--accent);
+  animation: pulse-ring 1.3s var(--ease-out) infinite;
+}
+
+/* skeleton shimmer */
+.sk::after, .page-shimmer::after { animation: shimmer 1.5s var(--ease-in-out) infinite; }
+
+/* highlight boxes draw in like a marker stroke */
+.hl { animation: marker 460ms var(--ease-out) both; }
+
+/* home background: soft shapes drifting slowly */
+.blob.b1 { animation: drift1 26s ease-in-out infinite alternate; }
+.blob.b2 { animation: drift2 32s ease-in-out infinite alternate; }
+.blob.b3 { animation: drift3 38s ease-in-out infinite alternate; }
+
+/* entrances */
+.doc-card, .starter { animation: rise 420ms var(--ease-out) both; }
+.hero > * { animation: rise 520ms var(--ease-out) both; }
+.hero > :nth-child(2) { animation-delay: 40ms; }
+.hero > :nth-child(3) { animation-delay: 80ms; }
+.hero > :nth-child(4) { animation-delay: 120ms; }
+.chat-empty .doc-head-card { animation: rise 380ms var(--ease-out) both; }
+
+.toast-bar { animation: shrink linear forwards; }
+.player-wave i { animation: eq 900ms var(--ease-in-out) infinite; }
+.player-wave i:nth-child(2) { animation-delay: -300ms; }
+.player-wave i:nth-child(3) { animation-delay: -600ms; }
+.player-wave i:nth-child(4) { animation-delay: -150ms; }
+.player-wave.paused i { animation-play-state: paused; }
+.vb-rec { animation: rec 1.2s ease-in-out infinite; }
+.warming-bar i { animation: slide 1.2s var(--ease-in-out) infinite; }
+.uc-check { transition: opacity 200ms var(--ease-out), transform 420ms var(--ease-spring); }
+.upload-card.is-done { animation: done-glow 900ms var(--ease-out); }
+@keyframes done-glow { 0% { transform: scale(1); } 35% { transform: scale(1.025); } 100% { transform: none; } }
+
+/* route changes crossfade (View Transitions API); the theme switch uses its own circular reveal */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; animation-timing-function: var(--ease-out); }
+.theme-vt::view-transition-old(root), .theme-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.theme-vt::view-transition-new(root) { z-index: 2; }
+
+/* reduced motion: instant transitions, no background motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important;
+  }
+  .blob { animation: none !important; }
+  .sk::after, .page-shimmer::after, .step[data-state="active"] .step-dot::after { display: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+}

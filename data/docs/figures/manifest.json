@@ -1,0 +1,151 @@
+{
+  "aurora9_fig1": {
+    "doc_id": "aurora9",
+    "kind": "chart",
+    "title": "Oxygen generation output by unit (kg O2 per day)",
+    "file": "figures/aurora9_fig1.png",
+    "facts": [
+      "OGS-1 4.2 kg/day",
+      "OGS-2 3.7 kg/day",
+      "OGS-3 5.1 kg/day (highest)",
+      "OGS-4 2.9 kg/day (lowest)",
+      "rated capacity 5.0 kg/day per unit"
+    ]
+  },
+  "aurora9_fig2": {
+    "doc_id": "aurora9",
+    "kind": "chart",
+    "title": "Cabin CO2 partial pressure, typical 24-hour cycle",
+    "file": "figures/aurora9_fig2.png",
+    "facts": [
+      "caution alarm threshold 5.3 mmHg",
+      "peak 6.1 mmHg at hour 14 (1400 CLT)",
+      "minimum 2.9 mmHg at hour 4"
+    ]
+  },
+  "aurora9_fig3": {
+    "doc_id": "aurora9",
+    "kind": "diagram",
+    "title": "Airlock egress sequence (AL-1 / AL-2)",
+    "file": "figures/aurora9_fig3.png",
+    "facts": [
+      "step order: SC-2 check, close inner hatch H-1, depressurize to 34 kPa, leak check, vent, open outer hatch H-2",
+      "intermediate hold pressure 34 kPa",
+      "leak check lasts 90 seconds",
+      "maximum allowed loss 0.2 kPa during leak check",
+      "if leak check fails: repressurize and abort"
+    ]
+  },
+  "aurora9_fig4": {
+    "doc_id": "aurora9",
+    "kind": "table",
+    "title": "Critical valve service intervals and torque settings",
+    "file": "figures/aurora9_fig4.png",
+    "facts": [
+      "LS-204 serviced every 180 days, torque 45 Nm",
+      "LS-311 serviced every 90 days, torque 30 Nm",
+      "PV-17 serviced every 365 days, torque 22 Nm",
+      "WV-08 serviced every 120 days, torque 18 Nm"
+    ]
+  },
+  "meridian_fig1": {
+    "doc_id": "meridian",
+    "kind": "chart",
+    "title": "Personal loan APR by credit tier",
+    "file": "figures/meridian_fig1.png",
+    "facts": [
+      "Tier A 7.49% APR",
+      "Tier B 9.99% APR",
+      "Tier C 13.25% APR",
+      "Tier D 17.90% APR"
+    ]
+  },
+  "meridian_fig2": {
+    "doc_id": "meridian",
+    "kind": "chart",
+    "title": "Monthly fraud alerts, 2030",
+    "file": "figures/meridian_fig2.png",
+    "facts": [
+      "enhanced review threshold 250 alerts per month",
+      "months above threshold: August (258), November (312), December (271)",
+      "peak November 2030 with 312 alerts",
+      "lowest February with 167 alerts"
+    ]
+  },
+  "meridian_fig3": {
+    "doc_id": "meridian",
+    "kind": "diagram",
+    "title": "Dispute escalation path",
+    "file": "figures/meridian_fig3.png",
+    "facts": [
+      "Stage 1 Branch Member Officer resolves within 5 business days",
+      "Stage 2 Member Services Review (Form MC-17) within 10 business days",
+      "Stage 3 Compliance Desk within 15 business days",
+      "Stage 4 Independent Ombudsperson within 30 calendar days"
+    ]
+  },
+  "meridian_fig4": {
+    "doc_id": "meridian",
+    "kind": "table",
+    "title": "Daily debit card limits by membership tier",
+    "file": "figures/meridian_fig4.png",
+    "facts": [
+      "Standard ATM $500 / POS $2,500",
+      "Plus ATM $800 / POS $4,000",
+      "Prime Member ATM $1,000 / POS $5,000",
+      "Youth Saver ATM $100 / POS $300"
+    ]
+  },
+  "helix7_fig1": {
+    "doc_id": "helix7",
+    "kind": "chart",
+    "title": "Participants enrolled by site",
+    "file": "figures/helix7_fig1.png",
+    "facts": [
+      "Site 101 Northgate 38",
+      "Site 102 Calder Bay 52 (highest)",
+      "Site 103 Ridgemont 27",
+      "Site 104 Vossberg 44",
+      "Site 105 Ellery Point 19 (lowest)",
+      "total 180 enrolled"
+    ]
+  },
+  "helix7_fig2": {
+    "doc_id": "helix7",
+    "kind": "chart",
+    "title": "Mean HLX-7 plasma concentration, 150 mg single dose",
+    "file": "figures/helix7_fig2.png",
+    "facts": [
+      "safety exposure threshold 42 ng/mL",
+      "Cmax 38.4 ng/mL at 4 hours",
+      "12-hour concentration 13.2 ng/mL"
+    ]
+  },
+  "helix7_fig3": {
+    "doc_id": "helix7",
+    "kind": "diagram",
+    "title": "Dose modification for treatment-related adverse events",
+    "file": "figures/helix7_fig3.png",
+    "facts": [
+      "Grade 1: continue at same dose",
+      "Grade 2: hold up to 10 days then resume same dose",
+      "Grade 3: hold until Grade 1 or less (max 21 days), resume at reduced dose 75 mg twice daily",
+      "Grade 4: permanently discontinue"
+    ]
+  },
+  "helix7_fig4": {
+    "doc_id": "helix7",
+    "kind": "table",
+    "title": "Schedule of assessments",
+    "file": "figures/helix7_fig4.png",
+    "facts": [
+      "screening window Day -28 to Day -1",
+      "Week 4 window +/-3 days",
+      "Week 12 window +/-5 days",
+      "Week 24 window +/-7 days",
+      "Follow-up Week 28 +/-7 days",
+      "PK sampling only at Day 1 and Week 4",
+      "6-minute walk at Day 1 and Week 24 only"
+    ]
+  }
+}

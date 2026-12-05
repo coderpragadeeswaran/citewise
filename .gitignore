@@ -1,0 +1,54 @@
+# --- secrets ---
+.env
+.env.*
+!.env.example
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+*service-account*.json
+*service_account*.json
+client_secret*.json
+token.json
+
+# --- virtual environments / dependencies ---
+.venv/
+venv/
+env/
+ENV/
+node_modules/
+
+# --- caches ---
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.cache/
+data/cache/
+
+# --- local user data (chats, sessions, uploaded documents) ---
+data/chats/
+data/sessions/
+data/docs/uploads/
+
+# --- large / binary model files (downloaded at run time) ---
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.ckpt
+*.npy
+*.zip
+*.tar.gz
+
+# --- editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

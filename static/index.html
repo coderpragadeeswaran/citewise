@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-size="md">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>citewise</title>
+  <meta name="description" content="Ask your documents anything. Every answer is checked against the page it came from.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <script>
+    // apply the saved theme before first paint (no flash)
+    (function () {
+      var s = {}; try { s = JSON.parse(localStorage.getItem("cw.settings") || "{}"); } catch (e) {}
+      var t = s.theme || "system";
+      if (t === "system") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+      document.documentElement.dataset.size = s.textSize || "md";
+      if (s.sidebarCollapsed) document.documentElement.classList.add("sb-collapsed");
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/layout.css">
+  <link rel="stylesheet" href="/static/css/components.css">
+  <link rel="stylesheet" href="/static/css/motion.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">Skip to conversation</a>
+
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Chats and documents"></aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <main class="main" id="main">
+      <header class="topbar" id="topbar"></header>
+      <div class="view" id="view" tabindex="-1"></div>
+      <div class="dock" id="dock">
+        <button class="jump" id="jump" type="button" hidden></button>
+        <div class="dock-slot" id="dock-slot"></div>
+      </div>
+    </main>
+
+    <aside class="source-panel" id="source-panel" aria-label="Source document" aria-hidden="true" inert></aside>
+  </div>
+
+  <div class="lab-root" id="lab-root" hidden></div>
+
+  <svg class="connector" id="connector" aria-hidden="true"></svg>
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <div class="uploads" id="uploads" aria-live="polite"></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div class="player" id="player" hidden></div>
+  <div class="drop-overlay" id="drop-overlay" hidden></div>
+
+  <dialog class="modal" id="settings" aria-labelledby="settings-title"></dialog>
+  <dialog class="modal palette" id="palette" aria-label="Command palette"></dialog>
+  <dialog class="modal confirm" id="confirm" aria-labelledby="confirm-title"></dialog>
+  <dialog class="lightbox" id="lightbox" aria-label="Image"></dialog>
+
+  <div class="sr-only" id="live" aria-live="polite" aria-atomic="false"></div>
+  <input type="file" id="file-input" accept=".pdf,.docx,.txt,.md" hidden>
+
+  <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>

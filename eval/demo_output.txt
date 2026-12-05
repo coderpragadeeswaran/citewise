@@ -1,0 +1,65 @@
+citewise demo  |  Gemini budget: 141/200 calls left today, 8/min limit, 14/15 models available (active: gemini-3.5-flash-lite)
+
+[1] greeting  You: hi! what can you help me with?
+    intent=small_talk  language=en  follow-up retrieval=False  retrieval query: hi! what can you help me with?
+    Reply
+      • Hello! I can answer questions about your documents, such as the Meridian Credit Union Member Policy Handbook, the HELIX-7 Clinical Trial Protocol, and the Aurora-9 Lunar Habitat Operations Manual.
+    follow-ups: What accessibility and language services does Meridian Credit Union offer? | How is the six-minute walk test performed in the HELIX-7 trial? | How does the Aurora-9 habitat communicate with Earth?
+    faithfulness=n/a  model=gemini-3.5-flash-lite (cache)  timings ms: understanding=0 searching=20 fusing=0 re-ranking=738 writing=26 verifying=0 total=785
+
+[2] doc question  You: How much does Meridian charge for an overdraft?
+    intent=doc_question  language=en  follow-up retrieval=False  retrieval query: How much does Meridian charge for an overdraft?
+    From your documents
+      • Meridian charges an overdraft fee of $29 per item if a transaction overdraws your checking account and they choose to pay it. [S1]  (supported)
+        evidence (meridian p.2, score 7.207, 2 box(es)): "If a transaction overdraws your checking account and we choose to pay it, we charge an overdraft fee of $29 per item."
+      • No overdraft fee is charged if your account is overdrawn by $15 or less at the end of the business day. [S1]  (supported)
+        evidence (meridian p.2, score 9.852, 2 box(es)): "No overdraft fee is charged if your account is overdrawn by $15 or less at the end of the business day."
+    follow-ups: What is the maximum number of overdraft fees charged in a single business day? | How much does an Overdraft Transfer cost? | What are the fees for wire transfers?
+    faithfulness=1.00  model=gemini-3.5-flash-lite (cache)  timings ms: understanding=12 searching=19 fusing=0 re-ranking=948 writing=32 verifying=829 total=1840
+
+[3] follow-up  You: and what about for kids?
+    intent=follow_up  language=en  follow-up retrieval=True  retrieval query: and what about for kids? How much does Meridian charge for an overdraft?
+    From your documents
+      • The Youth Saver account has no monthly fees and pays a bonus dividend on the first $1,000 on deposit. [S1]  (supported)
+        evidence (meridian p.2, score 10.276, 3 box(es)): "The Youth Saver account has no monthly fees and pays a bonus dividend on the first $1,000 on deposit."
+      • Debit cards may be issued to Youth Saver members aged 13 and older with the consent of the adult joint owner. [S1]  (supported)
+        evidence (meridian p.2, score 10.335, 2 box(es)): "Debit cards may be issued to Youth Saver members aged 13 and older with the consent of the adult joint owner."
+      • Youth Saver accounts receive paper statements free of charge. [S2]  (supported)
+        evidence (meridian p.3, score 8.213, 3 box(es)): "Paper statements cost $2 per month, except for Prime Members and Youth Saver accounts, which receive paper statements free of charge."
+    follow-ups: What is the overdraft fee for checking accounts? | What are the fees for wire transfers? | What is the fee for a returned deposit item?
+    faithfulness=1.00  model=gemini-3.5-flash-lite (cache)  timings ms: understanding=15 searching=24 fusing=0 re-ranking=836 writing=37 verifying=298 total=1211
+
+[4] figure  You: Which trial site has signed up the most patients so far?
+    intent=doc_question  language=en  follow-up retrieval=False  retrieval query: Which trial site has signed up the most patients so far?
+    From your documents
+      • Calder Bay has the highest enrollment with 52 participants. [F1]  (supported)
+        evidence (helix7 p.3 helix7_fig1, score 10.578, 1 box(es)): "Calder Bay has the highest enrollment with 52 participants, while Ellery Point has the lowest with 19 participants."
+    follow-ups: How many participants are enrolled at Site 105 Ellery Point? | What are the five clinical trial sites for HELIX-7? | What is the maximum percentage of the total study population that a single site may enroll?
+    faithfulness=1.00  model=gemini-3.5-flash-lite (cache)  timings ms: understanding=13 searching=20 fusing=0 re-ranking=892 writing=30 verifying=204 total=1160
+
+[5] scanned doc  You: where do we gather if the fire alarm goes off at the depot?
+    intent=doc_question  language=en  follow-up retrieval=False  retrieval query: where do we gather if the fire alarm goes off at the depot?
+    From your documents
+      • On hearing the continuous fire alarm, go to the assembly point at Yard Gate 5. [S1]  (supported)
+        evidence (kestrel_scan p.1, score 10.1, scanned page (no text layer)): "On hearing the continuous fire alarm, leave the building by the nearest marked exit and go to the assembly point at Yard Gate 5."
+    follow-ups: What should you do on hearing the continuous fire alarm? | When is hearing protection mandatory at the depot? | Within what timeframe must every near miss be reported?
+    faithfulness=1.00  model=gemini-3.5-flash-lite (cache)  timings ms: understanding=12 searching=18 fusing=0 re-ranking=891 writing=39 verifying=157 total=1118
+
+[6] out of documents  You: what's a good way to build an emergency savings fund?
+    intent=general  language=en  follow-up retrieval=False  retrieval query: what's a good way to build an emergency savings fund?
+    Not from your documents
+      • Your documents don't cover general financial advice for building emergency savings.
+      • A good way to build an emergency savings fund is to set aside a specific amount from each paycheck into a separate, easily accessible savings account until you have saved three to six months' worth of living expenses.
+    follow-ups: What is the minimum opening deposit for a Share Certificate? | How many withdrawals or transfers can I make each month from Summit Savings at no charge? | What are the terms available for Share Certificates?
+    faithfulness=n/a  model=gemini-3.5-flash-lite (cache)  timings ms: understanding=12 searching=19 fusing=0 re-ranking=807 writing=33 verifying=0 total=871
+
+[7] Tanglish  You: depot la racking aisle kulla forklift evlo speed la pogalam?
+    intent=doc_question  language=ta-Latn  follow-up retrieval=False  retrieval query: depot la racking aisle kulla forklift evlo speed la pogalam?
+    From your documents
+      • Depot la racking aisle kulla forklift 8 km/h speed la pogalam. [S1]  (supported)
+        en: The speed limit for forklifts inside the racking aisles at the depot is 8 km/h.
+        evidence (kestrel_scan p.1, score 9.924, scanned page (no text layer)): "The speed limit for forklifts inside the racking aisles is 8 km/h."
+    follow-ups: What is the forklift speed limit on the open yard? | Where should pedestrians walk inside the depot? | When is loading dock D-3 closed for resurfacing?
+    faithfulness=1.00  model=gemini-3.5-flash-lite (cache)  timings ms: understanding=11 searching=24 fusing=0 re-ranking=829 writing=30 verifying=163 total=1058
+
+Gemini today: 59 calls used, 141 left, active model gemini-3.5-flash-lite, cache hit rate 0.548
